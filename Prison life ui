@@ -2334,6 +2334,7 @@ SoundTab:AddDivider()
 SoundTab:AddDropdown("KillSound", {
     Values = {
         "Fahhh",
+        "killcard",
         "Manbo",
         "Epic Kill 1",
         "Epic Kill 2",
@@ -2365,6 +2366,7 @@ SoundTab:AddDropdown("KillSound", {
 SoundTab:AddDropdown("HitSound", {
     Values = {
         "TF2 Hit",
+        "killcard",
         "Metal Bat Hit",
         "Neverlose",
         "Break",
