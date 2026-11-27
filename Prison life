@@ -3246,6 +3246,7 @@ end)
 -- ============ HIT & KILL SOUNDS ============
 local HitSounds = {
     ["TF2 Hit"] = 137392628136734,
+    ["killcard"] = 77451082545924,
     ["Metal Bat Hit"] = 114303603199822,
     ["Neverlose"] = 82938206376993,
     ["Break"] = 103059835203534,
@@ -3263,6 +3264,7 @@ local HitSounds = {
 
 local KillSounds = {
     ["Fahhh"] = 93458245768554,
+    ["killcard"] = 77451082545924,
     ["Manbo"] = 102257186883445,
     ["Epic Kill 1"] = 87039942244697,
     ["Epic Kill 2"] = 75248488088600,
@@ -3291,11 +3293,11 @@ local CurrentKillSound = nil
 
 local HitSoundTemplate = Instance.new("Sound")
 HitSoundTemplate.Name = "HitSoundTemplate"
-HitSoundTemplate.Volume = 1
+HitSoundTemplate.Volume = 1.5
 
 local KillSoundTemplate = Instance.new("Sound")
 KillSoundTemplate.Name = "KillSoundTemplate"
-KillSoundTemplate.Volume = 1
+KillSoundTemplate.Volume = 1.5
 
 local SoundDebris = game:GetService("Debris")
 
