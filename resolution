@@ -539,7 +539,7 @@ do
 end
 
 -- ==========================================
--- Hit Effect Engine (Pooled + Heartbeat)
+-- Hit Effect Engine (Pooled + Heartbeat + Wall Surface Spawn)
 -- ==========================================
 local spawnNeverloseSparks, TriggerHitEffect, CleanupHitEffects
 do
@@ -588,6 +588,24 @@ do
             end
         end
         sparkRayParams.FilterDescendantsInstances = sparkExcludeCache
+    end
+
+    -- ตรวจจับกำแพงระหว่างกล้องกับเป้าหมาย ถ้ามีกำแพงให้ย้ายจุดเกิด effect ไปที่ผิวกำแพงแบบ Neverlose
+    local function resolveWallHit(targetPos)
+        refreshSparkRayParams()
+        local origin = Camera.CFrame.Position
+        local delta = targetPos - origin
+        local dist = delta.Magnitude
+        if dist < 0.05 then
+            return targetPos, Vector3.new(0, 1, 0)
+        end
+
+        local hit = workspace:Raycast(origin, delta, sparkRayParams)
+        if hit then
+            return hit.Position + hit.Normal * 0.06, hit.Normal
+        end
+
+        return targetPos, (-delta).Unit
     end
 
     local function createSparkObject(folder)
@@ -879,9 +897,8 @@ do
         end
 
         if not pos then return end
-        local normal = (Camera.CFrame.Position - pos)
-        normal = normal.Magnitude > 0.01 and normal.Unit or Vector3.new(0, 1, 0)
-        spawnNeverloseSparks(pos, normal, isKill and 1.45 or 1.0)
+        local spawnPos, normal = resolveWallHit(pos)
+        spawnNeverloseSparks(spawnPos, normal, isKill and 1.45 or 1.0)
     end
 
     CleanupHitEffects = function()
